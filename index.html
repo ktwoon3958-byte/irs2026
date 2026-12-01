@@ -675,6 +675,7 @@ nav.sections .wrap{justify-content:space-between}
   <span class="sec-label">OPERATION · THRESHOLDS<span class="slide-ref">Slide 31</span></span>
   <h2>Confidence thresholds</h2>
   <p>The model gives a probability for each of the six shapes. Its confidence is the highest of the six. Only predictions at or above a threshold are used as a reference value, so the threshold trades agreement against how many parcels get a reference value.</p>
+  <p>In the chart, the horizontal axis is the confidence threshold, from 0.5 to about 0.95. The vertical axis shows two rates in percent. Agreement (solid line) climbs as the threshold rises, because only the parcels the model is surest about remain. Data usage (dashed line) falls, because fewer parcels clear the bar.</p>
   <div class="chart"><svg viewBox="0 0 600 405" role="img" aria-label="As the threshold rises from 0.50 to 0.95, agreement rises from about 83% to 98% while data usage falls from about 93% to 26%. The curves cross near 0.56.">
     <rect x="60" y="38.5" width="115.4" height="311.5" class="c-band"/>
     <line x1="60" x2="579.2" y1="350" y2="350" class="c-grid"/><line x1="60" x2="579.2" y1="272.1" y2="272.1" class="c-grid"/><line x1="60" x2="579.2" y1="194.2" y2="194.2" class="c-grid"/><line x1="60" x2="579.2" y1="116.3" y2="116.3" class="c-grid"/><line x1="60" x2="579.2" y1="38.5" y2="38.5" class="c-grid"/>
@@ -688,11 +689,12 @@ nav.sections .wrap{justify-content:space-between}
     <text x="117.7" y="336" text-anchor="middle" class="c-t">0.50–0.60</text>
   </svg></div>
   <div class="legend"><span><i></i>Agreement among parcels above the threshold</span><span><i class="u"></i>Data usage: share of parcels above the threshold</span></div>
-  <p>Each province’s threshold was set where the two curves cross, between 0.50 and 0.60. Above it, on representative land, agreement rose to about 83–89% across provinces while about 82–89% of parcels kept a reference value.</p>
+  <p>Each province’s threshold was set where the two curves cross, between 0.50 and 0.60 — about 0.56 nationally. Above it, on representative land, agreement rose to about 83–89% across provinces while about 82–89% of parcels kept a reference value.</p>
+  <p>For example, with the threshold at about 0.56, a parcel read as irregular at 0.72 gets a reference value. A parcel split between trapezoid (0.41) and irregular (0.38) gets no estimate. Even so, it goes to the surveyor with the probability for each shape attached, so the surveyor is not starting from nothing.</p>
   <div class="route">
     <div class="box"><span class="who">Confident · matches record</span><h3>Reference value</h3><p>Shown to the surveyor alongside the recorded shape.</p></div>
     <div class="box"><span class="who">Confident · differs from record</span><h3>Review list</h3><p>Checked first. These are the parcels most likely to need a second look.</p></div>
-    <div class="box"><span class="who">Below threshold</span><h3>Surveyor decides</h3><p>Sent with the model’s top alternatives. The surveyor makes the final call, as today.</p></div>
+    <div class="box"><span class="who">Below threshold</span><h3>Surveyor decides</h3><p>No estimate is given, but the probability for each shape is attached. The surveyor makes the final call, as today.</p></div>
   </div>
   <p class="src">Source: KNU, Advanced study on land-shape image generation and automated attribute inspection, Fig. Ⅳ-10 (redrawn, representative land, national) and Table Ⅳ-12 (by province).</p>
 </section>
@@ -1164,6 +1166,7 @@ nav.sections .wrap{justify-content:space-between}
   <span class="sec-label">운영 · 임곗값<span class="slide-ref">발표 31쪽</span></span>
   <h2>임곗값(확신도 기준)</h2>
   <p>모델은 6개 형상 각각의 확률을 내고, 그중 가장 높은 값이 확신도입니다. 임곗값 이상인 예측만 참고값으로 쓰므로, 임곗값을 올리면 일치율은 오르고 참고값을 받는 필지는 줄어듭니다.</p>
+  <p>그래프의 가로축은 확신도 임곗값(0.5~약 0.95), 세로축은 두 비율(%)입니다. 일치율(실선)은 임곗값을 높일수록 모델이 가장 확신하는 필지만 남으므로 올라가고, 데이터 사용률(점선)은 기준을 넘는 필지가 줄어 내려갑니다.</p>
   <div class="chart"><svg viewBox="0 0 600 405" role="img" aria-label="임곗값이 0.50에서 0.95로 오르면 일치율은 약 83%에서 98%로 오르고 데이터 사용률은 약 93%에서 26%로 떨어진다. 두 곡선은 0.56 부근에서 교차한다.">
     <rect x="60" y="38.5" width="115.4" height="311.5" class="c-band"/>
     <line x1="60" x2="579.2" y1="350" y2="350" class="c-grid"/><line x1="60" x2="579.2" y1="272.1" y2="272.1" class="c-grid"/><line x1="60" x2="579.2" y1="194.2" y2="194.2" class="c-grid"/><line x1="60" x2="579.2" y1="116.3" y2="116.3" class="c-grid"/><line x1="60" x2="579.2" y1="38.5" y2="38.5" class="c-grid"/>
@@ -1177,11 +1180,12 @@ nav.sections .wrap{justify-content:space-between}
     <text x="117.7" y="336" text-anchor="middle" class="c-t">0.50–0.60</text>
   </svg></div>
   <div class="legend"><span><i></i>일치율: 임곗값 이상 필지 중 기록과 일치한 비율</span><span><i class="u"></i>데이터 사용률: 임곗값 이상인 필지의 비율</span></div>
-  <p>시도별 임곗값은 두 곡선이 교차하는 0.50~0.60 사이에서 정했습니다. 표준지 기준으로 임곗값 이상에서 시도별 일치율은 약 83~89%, 참고값을 받는 필지는 약 82~89%였습니다.</p>
+  <p>시도별 임곗값은 두 곡선이 교차하는 0.50~0.60 사이에서 정했으며, 전국 기준으로는 약 0.56입니다. 표준지 기준으로 임곗값 이상에서 시도별 일치율은 약 83~89%, 참고값을 받는 필지는 약 82~89%였습니다.</p>
+  <p>예를 들어 임곗값이 약 0.56일 때, 부정형이 0.72로 나온 필지는 참고값을 받습니다. 사다리형 0.41과 부정형 0.38처럼 갈리는 필지는 추정치를 받지 않습니다. 그래도 형상별 확률을 붙여 조사자에게 넘기므로, 조사자가 맨손으로 시작하지 않습니다.</p>
   <div class="route">
     <div class="box"><span class="who">확신 높음 · 기록과 일치</span><h3>참고값</h3><p>기록된 형상과 함께 조사자에게 표시합니다.</p></div>
     <div class="box"><span class="who">확신 높음 · 기록과 불일치</span><h3>검토 목록</h3><p>우선 확인합니다. 다시 볼 필요가 가장 큰 필지입니다.</p></div>
-    <div class="box"><span class="who">임곗값 미만</span><h3>조사자 판단</h3><p>모델의 상위 후보를 함께 보냅니다. 최종 판단은 지금처럼 조사자가 합니다.</p></div>
+    <div class="box"><span class="who">임곗값 미만</span><h3>조사자 판단</h3><p>추정치는 제공하지 않고, 형상별 확률을 함께 보냅니다. 최종 판단은 지금처럼 조사자가 합니다.</p></div>
   </div>
   <p class="src">출처: 경북대, AI 기반 토지형상 이미지 출력 및 특성 자동판독 고도화 연구 그림 Ⅳ-10(표준지 전국, 다시 그림), 표 Ⅳ-12(시도별).</p>
 </section>
