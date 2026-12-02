@@ -292,7 +292,7 @@ nav.sections .wrap{justify-content:space-between}
 </div>
 
 <nav class="sections" aria-label="Sections">
-  <div class="wrap"><label class="nav-jump"><span class="sr">Jump to section</span><select aria-label="Jump to section"><option value="system">p.6–11 · The system</option><option value="shapes">p.15 · Lot shapes</option><option value="cnn">p.19–20 · How the model sees</option><option value="inputs">p.21, 25 · Input images</option><option value="matrices">p.29, 36 · Confusion matrices</option><option value="cases">p.15, 36 · Misread cases</option><option value="measures">p.30 · Measures</option><option value="kappa">p.30, 34 · Chance agreement</option><option value="threshold">p.31 · Threshold</option><option value="glossary">Glossary</option><option value="faq">Questions</option><option value="ask">Ask us</option></select></label><div class="nav-links">
+  <div class="wrap"><label class="nav-jump"><span class="sr">Jump to section</span><select aria-label="Jump to section"><option value="system">p.6–11 · The system</option><option value="shapes">p.15 · Lot shapes</option><option value="cnn">p.19–20 · How the model sees</option><option value="inputs">p.21, 25 · Input images</option><option value="matrices">p.29, 36 · Confusion matrices</option><option value="cases">p.35, 36 · Misread cases</option><option value="measures">p.30 · Measures</option><option value="kappa">p.30 · Chance agreement</option><option value="threshold">p.31 · Threshold</option><option value="glossary">Glossary</option><option value="faq">Questions</option><option value="ask">Ask us</option></select></label><div class="nav-links">
     <a href="#system">The system</a>
     <a href="#shapes">Lot shapes</a>
     <a href="#cnn">How the model sees</a>
@@ -464,7 +464,7 @@ nav.sections .wrap{justify-content:space-between}
     </svg></div>
     <p class="strip-cap">What each stage received carries on, so the first information survives to the end. A deeper stack can then judge better.</p>
     <div class="result r"><span><b>How it grows</b> Add layers only. Standard versions have 18, 34, 50, 101 or 152 layers; Phase 1 compared depths from 12 to 152 and kept 34.</span></div>
-    <div class="result r"><span><b>Result</b> ResNet-34 · 22.68 million parameters · 79.5% agreement on validation data</span></div>
+    <div class="result r"><span><b>Result</b> Phase 1: ResNet-34 · 80.6% agreement on validation data (Phase 1 report). Retrained on the Phase 2 data for comparison: 22.68 million parameters · 79.5%</span></div>
   </div>
 
   <div class="sub">
@@ -524,7 +524,7 @@ nav.sections .wrap{justify-content:space-between}
     </svg></div>
     <div class="result e"><span><b>Result</b> EfficientNetV2-S · 20.34 million parameters · 80.6% agreement on validation data</span><span><b>Lighter option</b> V2-B0 · 5.93 million (about a quarter of ResNet-34) · 80.1%</span></div>
   </div>
-  <p class="src">Source: KNU Phase 2 report, Table Ⅳ-1. Agreement with surveyor-recorded shapes on validation data, so these figures differ from the national totals in the confusion matrices. How the models work is general background, not taken from the reports; notes and probabilities in the figures are illustrative.</p>
+  <p class="src">Source: KNU Phase 1 report, Tables Ⅳ-3 and Ⅵ-1 (Phase 1 result); KNU Phase 2 report, Table Ⅳ-1 (model comparison on Phase 2 data). Agreement with surveyor-recorded shapes on validation data, so these figures differ from the national totals in the confusion matrices. How the models work is general background, not taken from the reports; notes and probabilities in the figures are illustrative.</p>
 </section>
 
 <section id="inputs">
@@ -591,7 +591,7 @@ nav.sections .wrap{justify-content:space-between}
 </section>
 
 <section id="cases">
-  <span class="sec-label">RESULTS · MISREAD CASES<span class="slide-ref">Slides 15, 36</span></span>
+  <span class="sec-label">RESULTS · MISREAD CASES<span class="slide-ref">Slides 35, 36</span></span>
   <h2>What the common confusions look like</h2>
   <p>Most off-diagonal counts in A1 come from a few patterns. Several trace back to the road data rather than the parcel outline.</p>
   <div class="scroll"><table class="calc-t" aria-label="Where recorded wide rectangles went">
@@ -641,7 +641,7 @@ nav.sections .wrap{justify-content:space-between}
 </section>
 
 <section id="kappa">
-  <span class="sec-label">METRICS · CHANCE AGREEMENT<span class="slide-ref">Slides 30, 34</span></span>
+  <span class="sec-label">METRICS · CHANCE AGREEMENT<span class="slide-ref">Slide 30</span></span>
   <h2>Observed and expected agreement</h2>
   <p>κ keeps only the agreement that chance cannot explain. The table shows individual parcels, where the irregular class drives chance agreement up.</p>
   <div class="scroll"><table class="ek">
@@ -731,7 +731,7 @@ nav.sections .wrap{justify-content:space-between}
   <h2>Frequently asked questions</h2>
   <div class="faq">
     <span class="faq-group">Results and use</span>
-    <details><summary>Why is agreement so much lower on individual parcels?</summary><p>There are three main data problems: the cadastral map and road layer are offset in places, the model learned from representative land with a different shape mix, and some recorded shapes differ from a visual reading (for example consolidated sites and corner cut-offs). The published matrices add one point: the shape mix alone does not explain the gap. If each shape kept its representative-land recall, agreement would be about 84%. Instead recall falls for every shape, and more than half of all disagreements lie on the trapezoid–irregular boundary, where surveyors also differ. Under the guidelines, such borderline parcels are settled by consulting a qualified expert and keeping prices in balance with neighbouring parcels, and they then go through verification, public perusal and objection. Agreement is measured against records, not field-checked truth, so disagreements go to a surveyor and are never corrected automatically.</p></details>
+    <details><summary>Why is agreement so much lower on individual parcels?</summary><p>The individual-parcel mix (62% irregular) does not explain the gap: if each shape kept its representative-land recall, agreement would be about 84%. Instead recall falls for every shape, for three reasons. (1) The trapezoid–irregular boundary: more than half of all disagreements lie there, where surveyors also differ. (2) Road data: the cadastral map and road layer are offset in places and roads are sometimes missing, which mainly affects wide and deep rectangles and flag lots (slides 35–36). (3) Recording rules: some recorded shapes differ from what the image shows, for example corner cut-offs. Under the guidelines, such borderline parcels are settled by consulting a qualified expert and keeping prices in balance with neighbouring parcels, and they then go through verification, public perusal and objection. Agreement is measured against records, not field-checked truth, so disagreements go to a surveyor and are never corrected automatically.</p></details>
     <details><summary>Is 80% good enough?</summary><p>It is agreement with surveyor-recorded values, not accuracy against verified truth. Read it against the majority-class baseline and κ. A confidence threshold separates the predictions the model is sure of from the uncertain ones.</p></details>
     <details><summary>What happens if the threshold is applied to individual parcels?</summary><p>Applying the threshold to individual parcels was not part of this research project, and we plan to try it next. We expect the effect to be even larger than on representative land, because the volume is far larger and more of the parcels are hard cases.</p></details>
     <details><summary>Does a prediction reach the taxpayer?</summary><p>No. It reaches the surveyor as a suggestion. The statutory determination is unchanged.</p></details>
@@ -784,7 +784,7 @@ nav.sections .wrap{justify-content:space-between}
 </div>
 
 <nav class="sections" aria-label="섹션">
-  <div class="wrap"><label class="nav-jump"><span class="sr">섹션 바로가기</span><select aria-label="섹션 바로가기"><option value="ko-system">6–11쪽 · 제도 개요</option><option value="ko-shapes">15쪽 · 토지형상</option><option value="ko-cnn">19–20쪽 · 모델의 원리</option><option value="ko-inputs">21, 25쪽 · 입력 이미지</option><option value="ko-matrices">29, 36쪽 · 오분류표</option><option value="ko-cases">15, 36쪽 · 오판독 사례</option><option value="ko-measures">30쪽 · 성능 지표</option><option value="ko-kappa">30, 34쪽 · 우연 일치</option><option value="ko-threshold">31쪽 · 임곗값</option><option value="ko-glossary">용어집</option><option value="ko-faq">질의응답</option><option value="ko-ask">질문·의견</option></select></label><div class="nav-links">
+  <div class="wrap"><label class="nav-jump"><span class="sr">섹션 바로가기</span><select aria-label="섹션 바로가기"><option value="ko-system">6–11쪽 · 제도 개요</option><option value="ko-shapes">15쪽 · 토지형상</option><option value="ko-cnn">19–20쪽 · 모델의 원리</option><option value="ko-inputs">21, 25쪽 · 입력 이미지</option><option value="ko-matrices">29, 36쪽 · 오분류표</option><option value="ko-cases">35, 36쪽 · 오판독 사례</option><option value="ko-measures">30쪽 · 성능 지표</option><option value="ko-kappa">30쪽 · 우연 일치</option><option value="ko-threshold">31쪽 · 임곗값</option><option value="ko-glossary">용어집</option><option value="ko-faq">질의응답</option><option value="ko-ask">질문·의견</option></select></label><div class="nav-links">
     <a href="#ko-system">제도 개요</a>
     <a href="#ko-shapes">토지형상</a>
     <a href="#ko-cnn">모델의 원리</a>
@@ -956,7 +956,7 @@ nav.sections .wrap{justify-content:space-between}
     </svg></div>
     <p class="strip-cap">단계마다 받은 내용이 그대로 이어져 처음 정보가 끝까지 남습니다. 그래서 깊게 쌓을수록 판정이 좋아집니다.</p>
     <div class="result r"><span><b>키우는 법</b> 층 수만 늘립니다. 표준 구성은 18·34·50·101·152층이며, 1단계 연구는 12층부터 152층까지 비교한 뒤 34층을 택했습니다.</span></div>
-    <div class="result r"><span><b>연구 결과</b> ResNet-34 · 파라미터 2,268만 개 · 검증 일치율 79.5%</span></div>
+    <div class="result r"><span><b>연구 결과</b> 1단계: ResNet-34 · 검증 일치율 80.6%(1단계 보고서). 비교를 위해 2단계 자료로 재학습: 파라미터 2,268만 개 · 79.5%</span></div>
   </div>
 
   <div class="sub">
@@ -1016,7 +1016,7 @@ nav.sections .wrap{justify-content:space-between}
     </svg></div>
     <div class="result e"><span><b>연구 결과</b> EfficientNetV2-S · 파라미터 2,034만 개 · 검증 일치율 80.6%</span><span><b>경량 대안</b> V2-B0 · 593만 개(ResNet-34의 약 1/4) · 80.1%</span></div>
   </div>
-  <p class="src">출처: 경북대 2단계 보고서 표 Ⅳ-1. 검증데이터에서 조사자 기록 형상과의 일치율이므로 전국 오분류표의 수치와 다릅니다. 모델 원리는 보고서가 아닌 일반 배경지식이며, 그림 속 메모와 확률은 이해를 돕는 예시입니다.</p>
+  <p class="src">출처: 경북대 1단계 보고서 표 Ⅳ-3, Ⅵ-1(1단계 결과); 경북대 2단계 보고서 표 Ⅳ-1(2단계 자료 기준 모형 비교). 검증데이터에서 조사자 기록 형상과의 일치율이므로 전국 오분류표의 수치와 다릅니다. 모델 원리는 보고서가 아닌 일반 배경지식이며, 그림 속 메모와 확률은 이해를 돕는 예시입니다.</p>
 </section>
 
 <section id="ko-inputs">
@@ -1083,7 +1083,7 @@ nav.sections .wrap{justify-content:space-between}
 </section>
 
 <section id="ko-cases">
-  <span class="sec-label">결과 · 오판독 사례<span class="slide-ref">발표 15, 36쪽</span></span>
+  <span class="sec-label">결과 · 오판독 사례<span class="slide-ref">발표 35, 36쪽</span></span>
   <h2>자주 헷갈리는 사례</h2>
   <p>A1의 대각선 밖 건수는 대부분 몇 가지 유형에서 나옵니다. 그중 여럿은 필지 윤곽이 아니라 도로 자료에서 비롯됩니다.</p>
   <div class="scroll"><table class="calc-t" aria-label="기록상 가로장방형의 예측 분포">
@@ -1133,7 +1133,7 @@ nav.sections .wrap{justify-content:space-between}
 </section>
 
 <section id="ko-kappa">
-  <span class="sec-label">지표 · 우연 일치<span class="slide-ref">발표 30, 34쪽</span></span>
+  <span class="sec-label">지표 · 우연 일치<span class="slide-ref">발표 30쪽</span></span>
   <h2>관측 일치와 기대 일치</h2>
   <p>κ는 우연으로 설명되지 않는 일치만 남깁니다. 아래는 개별지 표로, 부정형 비중이 커서 우연 일치가 높아집니다.</p>
   <div class="scroll"><table class="ek">
@@ -1223,7 +1223,7 @@ nav.sections .wrap{justify-content:space-between}
   <h2>예상 질의응답</h2>
   <div class="faq">
     <span class="faq-group">결과와 활용</span>
-    <details><summary>개별지 일치율은 왜 훨씬 낮은가요?</summary><p>원인은 크게 세 가지 자료 문제입니다. 연속지적도와 실폭도로의 이격, 모델이 학습한 표준지와 다른 형상 구성, 그리고 일단지·가각정리 등으로 기록 형상이 육안 판독과 다른 경우입니다. 공개된 오분류표를 보면 한 가지가 더 분명해집니다. 형상 구성 차이만으로는 격차가 설명되지 않습니다. 형상별 재현율이 표준지 수준을 유지했다면 일치율은 약 84%가 됩니다. 실제로는 모든 형상에서 재현율이 떨어졌고, 불일치의 절반 이상이 조사자 간에도 판단이 갈리는 사다리형–부정형 경계에서 나옵니다. 이런 경계 필지는 지침에 따라 관련 전문가와 협의하고 인근 토지와의 가격균형을 고려해 정하며, 검증·열람·이의신청 절차를 거칩니다. 일치율은 현장 확인된 정답이 아니라 기록과의 비교이므로, 불일치 필지는 자동으로 고치지 않고 조사자에게 보냅니다.</p></details>
+    <details><summary>개별지 일치율은 왜 훨씬 낮은가요?</summary><p>개별지의 형상 구성(부정형 62%)으로는 격차가 설명되지 않습니다. 형상별 재현율이 표준지 수준을 유지했다면 일치율은 약 84%가 됩니다. 실제로는 모든 형상에서 재현율이 떨어졌고, 원인은 세 가지입니다. ① 사다리형–부정형 경계: 불일치의 절반 이상이 조사자 간에도 판단이 갈리는 이 경계에서 나옵니다. ② 도로 자료: 연속지적도와 실폭도로의 이격과 도로 누락이 주로 가로·세로장방형과 자루형 판독에 영향을 줍니다(발표 35–36쪽). ③ 기록 기준: 가각정리처럼 기록 형상이 이미지에 보이는 모양과 다른 경우가 있습니다. 이런 경계 필지는 지침에 따라 관련 전문가와 협의하고 인근 토지와의 가격균형을 고려해 정하며, 검증·열람·이의신청 절차를 거칩니다. 일치율은 현장 확인된 정답이 아니라 기록과의 비교이므로, 불일치 필지는 자동으로 고치지 않고 조사자에게 보냅니다.</p></details>
     <details><summary>80%면 충분한가요?</summary><p>검증된 정답과의 정확도가 아니라 조사자 기록값과의 일치율입니다. 최빈 형상 기준선, κ와 함께 읽어야 합니다. 임곗값으로 모델이 확신하는 예측과 불확실한 예측을 나눕니다.</p></details>
     <details><summary>개별지에도 임곗값을 적용하면 어떻게 되나요?</summary><p>개별지에 임곗값을 적용하는 것은 이번 연구 과제에 포함되지 않아, 추후 시도할 예정입니다. 다만 필지 수가 훨씬 많고 판단이 어려운 필지도 더 많은 만큼, 표준지보다 효과가 더 클 것으로 기대합니다.</p></details>
     <details><summary>예측 결과가 납세자에게 바로 적용되나요?</summary><p>아닙니다. 조사자에게 참고값으로 전달될 뿐이며, 법정 결정 절차는 그대로입니다.</p></details>
